@@ -1,59 +1,71 @@
-    import random
+import random
 
-# List of predefined words
-words = ["apple", "tiger", "python", "school", "flower"]
+words = {
+    "Fruits": ["apple", "mango", "orange", "banana"],
+    "Animals": ["tiger", "elephant", "rabbit", "monkey"],
+    "Technology": ["python", "computer", "internet", "keyboard"]
+}
 
-# Select a random word
-secret_word = random.choice(words)
-
-guessed_letters = []
-incorrect_guesses = 0
 max_attempts = 6
 
 print("================================")
 print("       HANGMAN GAME")
 print("================================")
-print("Guess the hidden word!")
-print("You have 6 incorrect attempts.")
 
-while incorrect_guesses < max_attempts:
+while True:
+    category = random.choice(list(words.keys()))
+    secret_word = random.choice(words[category])
 
-    display_word = ""
+    guessed_letters = []
+    incorrect_letters = []
+    attempts = 0
 
-    for letter in secret_word:
-        if letter in guessed_letters:
-            display_word += letter + " "
+    print("\nCategory:", category)
+    print("Guess the hidden word!")
+    print("You have 6 incorrect attempts.")
+
+    while attempts < max_attempts:
+        display_word = ""
+
+        for letter in secret_word:
+            if letter in guessed_letters:
+                display_word += letter + " "
+            else:
+                display_word += "_ "
+
+        print("\nWord:", display_word)
+        print("Correct letters:", guessed_letters)
+        print("Wrong letters:", incorrect_letters)
+        print("Remaining attempts:", max_attempts - attempts)
+
+        if all(letter in guessed_letters for letter in secret_word):
+            print("\nCongratulations! You won!")
+            break
+
+        guess = input("\nEnter a letter: ").lower().strip()
+
+        if len(guess) != 1 or not guess.isalpha():
+            print("Please enter only one letter.")
+            continue
+
+        if guess in guessed_letters or guess in incorrect_letters:
+            print("You already guessed that letter!")
+            continue
+
+        if guess in secret_word:
+            guessed_letters.append(guess)
+            print("Correct guess!")
         else:
-            display_word += "_ "
+            incorrect_letters.append(guess)
+            attempts += 1
+            print("Wrong guess!")
 
-    print("\nWord:", display_word)
-    print("Incorrect guesses:", incorrect_guesses)
-    print("Remaining attempts:", max_attempts - incorrect_guesses)
-
-    if all(letter in guessed_letters for letter in secret_word):
-        print("\nCongratulations! You won!")
-        break
-
-    guess = input("Enter a letter: ").lower().strip()
-
-    if len(guess) != 1 or not guess.isalpha():
-        print("Please enter only one letter.")
-        continue
-
-    if guess in guessed_letters:
-        print("You already guessed that letter!")
-        continue
-
-    guessed_letters.append(guess)
-
-    if guess in secret_word:
-        print("Correct guess!")
     else:
-        print("Wrong guess!")
-        incorrect_guesses += 1
+        print("\nGame Over!")
+        print("The correct word was:", secret_word)
 
-else:
-    print("\nGame Over!")
-    print("The correct word was:", secret_word)
+    play_again = input("\nDo you want to play again? (yes/no): ").lower().strip()
 
-print("\nThank you for playing!")
+    if play_again != "yes":
+        print("\nThank you for playing!")
+        break
