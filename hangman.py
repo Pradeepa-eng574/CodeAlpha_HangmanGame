@@ -1,4 +1,4 @@
-import random
+    import random
 
 # List of predefined words
 words = ["apple", "tiger", "python", "school", "flower"]
